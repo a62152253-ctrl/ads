@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://js.puter.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' http://127.0.0.1:11434 http://localhost:11434 http://127.0.0.1:* http://localhost:* https://*.puter.com wss://*.puter.com https://api.puter.com https://api.groq.com https://generativelanguage.googleapis.com https://openrouter.ai https://api.openai.com https://api.deepseek.com https://api.mistral.ai https://api.cerebras.ai https://api.sambanova.ai https://integrate.api.nvidia.com https://api.anthropic.com https: ws: wss:; frame-src 'self' https:; object-src 'none'; base-uri 'self';"
+    />
+    <title>ExcaliCanvas Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://js.puter.com/v2/" async></script>
+  </head>
+  <body class="bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500/30">
+    <div id="root">
+      <div class="flex min-h-screen items-center justify-center text-sm text-slate-400">
+        Ładowanie ExcaliCanvas Studio...
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

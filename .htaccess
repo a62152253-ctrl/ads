@@ -1,0 +1,23 @@
+RewriteEngine On
+
+# Blokuj bezposredni dostep do storage, tests, node_modules, plikow ukrytych, archiwow i baz SQLite
+RewriteRule ^(storage|tests|node_modules)(/|$) - [R=404,L]
+RewriteRule \.(sqlite|db|sql|log|zip|bak|env)$ - [R=404,L,NC]
+
+# Przekieruj /api/* do api/index.php (dla Apache)
+RewriteCond %{REQUEST_URI} ^/api/ [NC]
+RewriteRule ^api/(.*)$ api/index.php [QSA,L]
+
+# Przekazuj naglowek Authorization do PHP
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP_AUTHORIZATION}]
+
+# Serwuj z dist/ jesli istnieje
+RewriteCond %{DOCUMENT_ROOT}/dist%{REQUEST_URI} -f
+RewriteRule ^(.*)$ dist/$1 [L]
+
+# Fallback SPA dla sciezek nieistniejacych
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/src/
+RewriteRule ^ dist/index.html [L]
